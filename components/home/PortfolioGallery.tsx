@@ -46,8 +46,13 @@ const PortfolioGallery = ({ locale }: PortfolioGalleryProps) => {
                             {/* <CNCWoodGraphic pattern={item.pattern} /> */}
                             <Image
                                 src={`/portfolio/${item.image}`}
-                                alt={locale === "ur" ? item.titleUr : item.title}
+                                alt={
+                                    locale === "ur"
+                                        ? `${item.titleUr} - ${item.locationUr}`
+                                        : `${item.title} - CNC wood carving in ${item.location}`
+                                }
                                 fill
+                                sizes="(max-width: 768px) 100vw, 33vw"
                                 className="object-cover group-hover:scale-105 transition-transform"
                             />
 

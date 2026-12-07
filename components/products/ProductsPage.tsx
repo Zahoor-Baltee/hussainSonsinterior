@@ -177,7 +177,7 @@ export default function ProductsPage({
                             >
                                 {/* Product Image */}
                                 <Link
-                                    href={`/${locale}/products/item/${prod.id}`}
+                                    href={`/${locale}/products/item/${prod.params}`}
                                     className="relative block w-full aspect-[4/3] overflow-hidden bg-surface-secondary"
                                 >
                                     <Image

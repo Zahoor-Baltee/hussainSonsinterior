@@ -64,25 +64,23 @@ export default async function ProductDetailPage({
                 {/* Visual Preview */}
                 <div className="lg:col-span-7">
                     <div className="aspect-4/3 relative rounded-sm border overflow-hidden bg-surface border-border shadow-xl">
-                        {/* <CNCWoodGraphic pattern={product.bgSvg} /> */}
+
                         <Image
                             src={`/portfolio/${product.image}`}
-                            alt={productName}
+                            alt={
+                                locale === "ur"
+                                    ? `${productName} - ${wood}`
+                                    : `${productName} - ${wood} CNC wood carving`
+                            }
                             fill
+                            sizes="(max-width: 1024px) 100vw, 58vw"
+                            priority
                             className="object-cover"
                         />
+
                     </div>
 
-                    {/* <div className="grid grid-cols-3 gap-4 mt-4">
-                        {["radial", "waves", "lattice"].map((pattern) => (
-                            <div
-                                key={pattern}
-                                className="aspect-4/3 rounded-sm overflow-hidden border border-border cursor-pointer opacity-75 hover:opacity-100"
-                            >
-                                <CNCWoodGraphic pattern={pattern} />
-                            </div>
-                        ))}
-                    </div> */}
+
                 </div>
 
                 {/* Product Details */}

@@ -35,7 +35,11 @@ const ReadyMadeProducts = ({ locale }: ReadyMadeProductsProps) => {
                             <div className="aspect-4/3 relative overflow-hidden bg-surface-secondary">
                                 <Image
                                     src={`/portfolio/${prod.image}`}
-                                    alt={locale === "ur" ? prod.nameUr : prod.name}
+                                    alt={
+                                        locale === "ur"
+                                            ? `${prod.nameUr} - ${prod.woodUr}`
+                                            : `${prod.name.trim()} - ${prod.wood}`
+                                    }
                                     fill
                                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                                     className="object-cover"

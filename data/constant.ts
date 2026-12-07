@@ -68,8 +68,8 @@ export const CATEGORIES = [
 export const PRODUCTS = [
     {
         id: "p1",
-        params: "nordic-radial-oak-mirror-frame",
-        name: " Mirror Frame",
+        params: "mirror-frame",
+        name: "Mirror Frame",
         nameUr: "نورڈک ریڈیل اوک",
         category: "mirror-frames",
         price: "0",

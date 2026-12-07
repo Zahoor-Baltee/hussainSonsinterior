@@ -24,6 +24,7 @@ export function getBusinessJsonLd(locale: string) {
                     streetAddress:
                         "Chak Shahzad / New Mall / Kuri Road, near Madni Masjid",
                     addressLocality: "Islamabad",
+                    postalCode: "45570",
                     addressCountry: "PK",
                 },
                 knowsAbout: [
