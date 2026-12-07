@@ -1,18 +1,24 @@
+
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Roboto } from "next/font/google";
 import { notFound } from "next/navigation";
-import { Analytics } from '@vercel/analytics/next';
+import { Analytics } from "@vercel/analytics/next";
 import "../globals.css";
 import { isValidLocale } from "@/lib/i18n";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Breadcrumb from "@/components/Breadcrumb";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import {
+  getBusinessJsonLd,
+  serializeJsonLd,
+} from "@/lib/seo";
 const roboto = Roboto({
   variable: "--font-roboto",
   subsets: ["latin"],
 });
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -30,6 +36,7 @@ type LayoutProps = {
   }>;
 };
 
+const BASE_URL = "https://www.hnscarving.com";
 
 export async function generateMetadata({
   params,
@@ -43,7 +50,7 @@ export async function generateMetadata({
   const isUrdu = locale === "ur";
 
   return {
-    metadataBase: new URL("https://www.hnscarving.com"),
+    metadataBase: new URL(BASE_URL),
 
     title: {
       default: isUrdu
@@ -68,7 +75,6 @@ export async function generateMetadata({
   };
 }
 
-
 export default async function LocaleLayout({
   children,
   params,
@@ -81,23 +87,35 @@ export default async function LocaleLayout({
 
   const direction = locale === "ur" ? "rtl" : "ltr";
 
+  const jsonLd = getBusinessJsonLd(locale);
+
   return (
     <html
       lang={locale}
       dir={direction}
-      className={` ${roboto.variable} h-full antialiased`}
-    // className={`${geistSans.variable} ${geistMono.variable}  h-full antialiased`}
+      className={`${roboto.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: serializeJsonLd(jsonLd),
+          }}
+        />
+
         <Header locale={locale} />
         <Breadcrumb locale={locale} />
+
         {children}
+
         <Analytics />
+
         <WhatsAppButton
           message="Hi, I would like to know more about your CNC woodworking products."
           label="WhatsApp"
           className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-full bg-[#1a8341] px-5 py-3 text-sm font-semibold text-white shadow-lg transition hover:scale-105"
         />
+
         <Footer locale={locale} />
       </body>
     </html>
