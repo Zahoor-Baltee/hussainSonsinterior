@@ -30,6 +30,7 @@ type LayoutProps = {
   }>;
 };
 
+
 export async function generateMetadata({
   params,
 }: LayoutProps): Promise<Metadata> {
@@ -39,14 +40,34 @@ export async function generateMetadata({
     notFound();
   }
 
+  const isUrdu = locale === "ur";
+
   return {
-    title: locale === "ur" ? "ہوسین اینڈ سونز کی ایس.سی.این وود ورک" : "Hussain & Sons CNC Woodwork",
-    description:
-      locale === "ur"
-        ? "ہماری ویب سائٹ پر خوش آمدید۔"
-        : "Welcome to our website.",
+    metadataBase: new URL("https://www.hnscarving.com"),
+
+    title: {
+      default: isUrdu
+        ? "حسین اینڈ سنز | سی این سی ووڈ کارونگ"
+        : "CNC Wood Carving & Custom Woodwork",
+      template: isUrdu
+        ? "%s | حسین اینڈ سنز"
+        : "%s | Hussain & Sons",
+    },
+
+    description: isUrdu
+      ? "حسین اینڈ سنز میں معیاری سی این سی ووڈ کارونگ، لکڑی کے دروازے، آئینے کے فریم، وال کلاک اور حسب ضرورت لکڑی کے ڈیزائن دریافت کریں۔"
+      : "Explore premium CNC wood carving, wooden doors, mirror frames, wall clocks and decorative panels. Discover custom architectural woodwork by Hussain & Sons.",
+
+    applicationName: "Hussain & Sons",
+
+    openGraph: {
+      siteName: "Hussain & Sons",
+      type: "website",
+      locale: isUrdu ? "ur_PK" : "en_US",
+    },
   };
 }
+
 
 export default async function LocaleLayout({
   children,

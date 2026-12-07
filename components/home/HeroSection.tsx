@@ -2,7 +2,6 @@ import { Locale } from "@/config/locales";
 import { getContent } from "@/lib/i18n";
 import { ArrowRight, Box, Compass, Ruler, Sparkles, Wrench } from "lucide-react"
 import Link from "next/link";
-import { CNCWoodGraphic } from "./CNCWoodGraphic";
 import Image from "next/image";
 
 type HeroProps = {
