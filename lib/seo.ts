@@ -14,6 +14,8 @@ export function getBusinessJsonLd(locale: string) {
                 url: BASE_URL,
                 logo: `${BASE_URL}/hs-logo-main.png`,
                 image: `${BASE_URL}/hs-logo-main.png`,
+                telephone: "+923155649733",
+                priceRange: "PKR 0–100,000",
                 description: isUrdu
                     ? "حسین اینڈ سنز معیاری سی این سی ووڈ کارونگ اور حسب ضرورت آرکیٹیکچرل لکڑی کے کام میں مہارت رکھتا ہے۔"
                     : "Hussain & Sons specializes in CNC wood carving and custom architectural woodworking.",
