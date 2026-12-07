@@ -1,5 +1,6 @@
 import { Box, Clock, Compass, Grid, Layers, Ruler, ShieldCheck, Sliders, Variable, Wrench } from "lucide-react";
 
+
 export const CATEGORIES = [
     {
         id: "mirror-frames",
@@ -7,7 +8,8 @@ export const CATEGORIES = [
         nameUr: "آئینے کے فریم",
         icon: Grid,
         count: 18,
-        desc: "Intricately relief-carved accent and full-length wooden frames.",
+        desc: "Decorative wooden mirror frames with detailed CNC-carved designs.",
+        descUr: "خوبصورت لکڑی کے آئینے کے فریم، جن پر نفیس سی این سی نقش و نگار بنائے گئے ہیں۔",
         image: "m1.webp",
     },
     {
@@ -16,7 +18,8 @@ export const CATEGORIES = [
         nameUr: "دیوار کی گھڑیاں",
         icon: Clock,
         count: 12,
-        desc: "Architectural clockworks combining natural timber grain & brass.",
+        desc: "Decorative wooden wall clocks featuring detailed craftsmanship.",
+        descUr: "نفیس کاریگری سے تیار کردہ خوبصورت لکڑی کی دیواری گھڑیاں۔",
         image: "cl1.webp",
     },
     {
@@ -25,7 +28,8 @@ export const CATEGORIES = [
         nameUr: "لکڑی کے دروازے",
         icon: Box,
         count: 24,
-        desc: "Heavy solid entry & interior doors with deep CNC geometric carving.",
+        desc: "Custom wooden doors featuring detailed CNC-carved patterns.",
+        descUr: "حسبِ ضرورت تیار کردہ لکڑی کے دروازے، جن پر سی این سی کے ذریعے نفیس ڈیزائن بنائے جاتے ہیں۔",
         image: "d2.webp",
     },
     {
@@ -34,16 +38,18 @@ export const CATEGORIES = [
         nameUr: "لکڑی کی کھڑکیاں",
         icon: Layers,
         count: 15,
-        desc: "Custom louvers, screens, and classic carved frame surrounds.",
+        desc: "Wooden window designs with decorative frames and custom detailing.",
+        descUr: "آرائشی فریم اور حسبِ ضرورت تفصیلات کے ساتھ لکڑی کی کھڑکیاں۔",
         image: "w4.webp",
     },
     {
         id: "ceiling-designs",
-        name: "Ceiling Panels",
-        nameUr: "چھت کے پینل",
+        name: "Ceiling Designs",
+        nameUr: "چھت کے ڈیزائن",
         icon: Compass,
         count: 20,
-        desc: "Coffered panels, geometric grilles, and backlighted ceiling layouts.",
+        desc: "Decorative wooden ceiling panels featuring geometric patterns and architectural detailing.",
+        descUr: "جیومیٹرک نقش و نگار اور آرائشی تفصیلات پر مشتمل لکڑی کے چھت کے ڈیزائن۔",
         image: "c1.webp",
     },
     {
@@ -52,10 +58,12 @@ export const CATEGORIES = [
         nameUr: "آرائشی دیواری پینل",
         icon: Sliders,
         count: 32,
-        desc: "Acoustic & 3D carved partition walls, mashrabiya and fretwork.",
+        desc: "CNC-carved decorative wooden panels for walls, partitions, and interior spaces.",
+        descUr: "دیواروں، پارٹیشنز اور اندرونی سجاوٹ کے لیے سی این سی سے تراشے گئے لکڑی کے آرائشی پینل۔",
         image: "p1.webp",
     },
 ];
+
 
 export const PRODUCTS = [
     {

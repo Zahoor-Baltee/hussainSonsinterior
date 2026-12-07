@@ -38,7 +38,7 @@ const ProductCategories = ({ locale }: ProductCategoriesProps) => {
                         return (
                             <Link
                                 key={cat.id}
-                                href={`/${locale}/products?category=${cat.id}`}
+                                href={`/${locale}/products/${cat.id}`}
                                 className="group cursor-pointer p-6 rounded-sm border border-border bg-surface text-foreground transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-lg"
                             >
                                 <div className="flex items-center justify-between mb-4">
@@ -56,8 +56,7 @@ const ProductCategories = ({ locale }: ProductCategoriesProps) => {
                                 </h3>
 
                                 <p className="text-xs leading-relaxed mt-2 text-muted">
-                                    {locale === "ur" ? cat.desc : cat.desc}
-                                    {/* {locale === "ur" ? cat.descUr : cat.desc} */}
+                                    {locale === "ur" ? cat.descUr : cat.desc}
                                 </p>
 
                                 <div className="mt-4 pt-4 border-t border-border flex items-center text-xs font-semibold text-primary gap-1 group-hover:translate-x-1 transition-transform">

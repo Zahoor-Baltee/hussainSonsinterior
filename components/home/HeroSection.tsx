@@ -91,7 +91,7 @@ const HeroSection = ({ locale }: HeroProps) => {
                         <div className="relative aspect-4/3 sm:aspect-square rounded-sm shadow-2xl overflow-hidden border border-border">
                             <Image
                                 src="/machine/m1.webp"
-                                alt="CNC Wood machine working"
+                                alt="CNC machine carving a wooden design at Hussain & Sons"
                                 fill
                                 priority
                                 sizes="(max-width: 640px) 100vw, 50vw"

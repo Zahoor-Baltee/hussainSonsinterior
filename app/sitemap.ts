@@ -1,5 +1,6 @@
 
 import type { MetadataRoute } from "next";
+import { PRODUCTS } from "@/data/constant";
 
 const BASE_URL = "https://www.hnscarving.com";
 
@@ -19,7 +20,8 @@ const routes = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    return routes.flatMap((route) => {
+    // Static pages
+    const staticPages = routes.flatMap((route) => {
         const englishUrl = `${BASE_URL}/en${route}`;
         const urduUrl = `${BASE_URL}/ur${route}`;
 
@@ -31,16 +33,36 @@ export default function sitemap(): MetadataRoute.Sitemap {
         return [
             {
                 url: englishUrl,
-                alternates: {
-                    languages,
-                },
+                alternates: { languages },
             },
             {
                 url: urduUrl,
-                alternates: {
-                    languages,
-                },
+                alternates: { languages },
             },
         ];
     });
+
+    // Dynamic product detail pages
+    const productPages = PRODUCTS.flatMap((product) => {
+        const englishUrl = `${BASE_URL}/en/products/item/${product.params}`;
+        const urduUrl = `${BASE_URL}/ur/products/item/${product.params}`;
+
+        const languages = {
+            en: englishUrl,
+            ur: urduUrl,
+        };
+
+        return [
+            {
+                url: englishUrl,
+                alternates: { languages },
+            },
+            {
+                url: urduUrl,
+                alternates: { languages },
+            },
+        ];
+    });
+
+    return [...staticPages, ...productPages];
 }

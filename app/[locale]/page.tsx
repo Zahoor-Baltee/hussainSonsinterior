@@ -23,6 +23,7 @@ type PageProps = {
 
 const BASE_URL = "https://www.hnscarving.com";
 
+
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
@@ -43,7 +44,9 @@ export async function generateMetadata({
     : "Explore premium CNC wood carving, wooden doors, mirror frames, wall clocks and decorative panels. Discover custom architectural woodwork by Hussain & Sons.";
 
   return {
-    title,
+    title: {
+      absolute: title,
+    },
     description,
 
     alternates: {
