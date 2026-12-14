@@ -14,9 +14,7 @@ const roboto = Roboto({
 
 type LayoutProps = {
     children: React.ReactNode;
-    params: Promise<{
-        locale: string;
-    }>;
+   
 };
 
 
