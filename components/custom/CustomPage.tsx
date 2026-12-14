@@ -32,6 +32,9 @@ export default function CustomPage({
         (prod) => prod.params === product
     );
 
+    const BUCKET_NAME = "project-drawings";
+    const MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024; // 10 MB
+    const ALLOWED_EXTENSIONS = ["dxf", "dwg", "ai", "pdf", "jpg", "jpeg", "png"];
     const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
@@ -42,65 +45,67 @@ export default function CustomPage({
 
             const formData = new FormData(form);
 
-            const name = formData.get("name") as string;
-            const email = formData.get("email") as string;
-            const phone = formData.get("phone") as string;
-            const notes = formData.get("notes") as string;
+            const customerName = ((formData.get("name") as string) || "").trim();
+            const email = ((formData.get("email") as string) || "").trim();
+            const phone = ((formData.get("phone") as string) || "").trim();
+            const shippingAddress = (
+                (formData.get("shipping_address") as string) ||
+                (formData.get("address") as string) ||
+                ""
+            ).trim();
+            const notes = ((formData.get("notes") as string) || "").trim();
 
             // --------------------------------------------------
             // PRODUCT + CATEGORY FLOW
             // --------------------------------------------------
             if (hasProductAndCategory) {
-                await emailjs.send(
-                    "service_c16889r",
-                    "template_9ovs2ds",
-                    {
-                        name,
-                        email,
-                        phone,
-                        notes,
-                        product,
-                        category,
-                    },
-                    {
-                        publicKey: "oDegAYe6pyu0ThAU0",
-                    }
-                );
+                const { error: dbError } = await supabase
+                    .from("orders")
+                    .insert([
+                        {
+                            customer_name: customerName,
+                            email,
+                            phone,
+                            shipping_address: shippingAddress || "Not provided",
+                            project_category: category || "Product Order",
+                            target_wood_species: product || "Standard",
+                            project_notes: notes || null,
+                            sketch_file_path: null,
+                            sketch_file_name: null,
+                        },
+                    ]);
+
+                if (dbError) {
+                    throw new Error(dbError.message);
+                }
 
                 setAlert({
                     type: "success",
-                    message: "Your message has been sent successfully.",
+                    message: "Your order request has been submitted successfully.",
                 });
                 form.reset();
-
                 return;
             }
 
             // --------------------------------------------------
-            // CURRENT CUSTOM PROJECT FLOW
+            // CUSTOM PROJECT FLOW (.DXF, .DWG, .AI, .PDF)
             // --------------------------------------------------
-
-            const targetWoodSpecies =
-                formData.get("targetWoodSpecies") as string;
-
-            const projectCategory =
-                formData.get("projectCategory") as string;
-
+            const targetWoodSpecies = (
+                (formData.get("targetWoodSpecies") as string) || ""
+            ).trim();
+            const projectCategory = (
+                (formData.get("projectCategory") as string) || ""
+            ).trim();
             const file = formData.get("uploadDrawings") as File | null;
 
-            let uploadDrawings = "";
+            let sketchFilePath: string | null = null;
+            let sketchFileName: string | null = null;
 
-            // Upload drawing
             if (file && file.size > 0) {
-                const allowedTypes = [
-                    "image/jpeg",
-                    "image/png",
-                    "application/pdf",
-                ];
+                const fileExtension =
+                    file.name.split(".").pop()?.toLowerCase() || "";
 
-                // 10 MB limit
-                if (file.size > 10 * 1024 * 1024) {
-
+                if (file.size > MAX_FILE_SIZE_BYTES) {
                     setAlert({
                         type: "danger",
                         message: "File size must be less than 10 MB.",
@@ -108,71 +113,64 @@ export default function CustomPage({
                     return;
                 }
 
-                // File type validation
-                if (!allowedTypes.includes(file.type)) {
-
+                if (!ALLOWED_EXTENSIONS.includes(fileExtension)) {
                     setAlert({
                         type: "danger",
-                        message: "Only JPG, PNG, and PDF files are allowed.",
+                        message:
+                            "Only .DXF, .DWG, .AI, and .PDF files are allowed.",
                     });
                     return;
                 }
 
-                const fileExtension =
-                    file.name.split(".").pop()?.toLowerCase() || "file";
-
-                const uniqueFileName =
-                    `${crypto.randomUUID()}.${fileExtension}`;
-
+                const uniqueFileName = `${crypto.randomUUID()}.${fileExtension}`;
                 const filePath = `requests/${uniqueFileName}`;
 
                 const { error: uploadError } = await supabase.storage
-                    .from("project-drawings")
+                    .from(BUCKET_NAME)
                     .upload(filePath, file, {
                         cacheControl: "3600",
                         upsert: false,
-                        contentType: file.type,
+                        contentType: file.type || "application/octet-stream",
                     });
 
                 if (uploadError) {
-                    throw new Error(
-                        `File upload failed: ${uploadError.message}`
-                    );
+                    throw new Error(`File upload failed: ${uploadError.message}`);
                 }
 
-                const { data } = supabase.storage
-                    .from("project-drawings")
-                    .getPublicUrl(filePath);
-
-                uploadDrawings = data.publicUrl;
+                sketchFilePath = filePath;
+                sketchFileName = file.name;
             }
 
-            await emailjs.send(
-                "service_0zrjpds",
-                "template_9ca0fnh",
-                {
-                    name,
-                    email,
-                    phone,
-                    targetWoodSpecies,
-                    projectCategory,
-                    notes,
-                    uploadDrawings,
-                },
-                {
-                    publicKey: "kCmRNovEbyNUXu2ql",
-                }
-            );
+            const { error: orderError } = await supabase
+                .from("orders")
+                .insert([
+                    {
+                        customer_name: customerName,
+                        email,
+                        phone,
+                        shipping_address: shippingAddress || "Not provided",
+                        project_category: projectCategory,
+                        target_wood_species: targetWoodSpecies,
+                        project_notes: notes || null,
+                        sketch_file_path: sketchFilePath,
+                        sketch_file_name: sketchFileName,
+                    },
+                ]);
+
+            if (orderError) {
+                throw new Error(orderError.message);
+            }
 
             setAlert({
                 type: "success",
-                message: "Your woodworking request has been submitted successfully.",
+                message:
+                    "Your woodworking request has been submitted successfully.",
             });
 
             form.reset();
             setSelectedFile(null);
         } catch (error) {
-            console.error("Error submitting contact form:", error);
+            console.error("Error submitting order form:", error);
 
             setAlert({
                 type: "danger",
@@ -185,7 +183,6 @@ export default function CustomPage({
             setIsLoading(false);
         }
     };
-
     return (
         <main className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 bg-background text-foreground transition-colors overflow-x-hidden">
             <div className="max-w-3xl mb-12">
@@ -317,6 +314,18 @@ export default function CustomPage({
                                         <option>{t.burmeseTeak}</option>
                                         <option>{t.europeanAsh}</option>
                                     </select>
+                                </div>
+                                <div>
+                                    <label className="block text-xs font-semibold mb-1 text-foreground">
+                                        {t.address}
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        name="address"
+                                        required
+                                        className="w-full min-w-0  text-xs p-3 rounded-sm border bg-surface border-border text-foreground focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary"
+                                    />
                                 </div>
                             </>
                         )}

@@ -126,6 +126,7 @@
     "yourName": "Your Name",
     "emailAddress": "Email Address",
     "phone": "Phone Number",
+    "address": "Shipping Address",
     "namePlaceholder": "Enter Your Name",
     "emailPlaceholder": "Enter Email",
     "phonePlaceholder": "Enter Phone Number",

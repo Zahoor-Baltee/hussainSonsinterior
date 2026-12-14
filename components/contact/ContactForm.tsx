@@ -4,7 +4,7 @@ import { FormEvent, useState } from "react";
 import { Send } from "lucide-react";
 import emailjs from "@emailjs/browser";
 import Alert from "../Alert";
-
+import { supabase } from "@/lib/supabase";
 
 type ContactFormProps = {
     t: ReturnType<typeof import("@/lib/i18n").getContent>;
@@ -16,6 +16,8 @@ type AlertState = {
 export default function ContactForm({ t }: ContactFormProps) {
     const [isLoading, setIsLoading] = useState(false);
     const [alert, setAlert] = useState<AlertState | null>(null);
+
+
     const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 
@@ -26,37 +28,27 @@ export default function ContactForm({ t }: ContactFormProps) {
             const formData = new FormData(form);
 
             const data = {
-                phone: formData.get("phone") as string,
-                name: formData.get("name") as string,
-                email: formData.get("email") as string,
-                subject: formData.get("subject") as string,
-                message: formData.get("message") as string,
+                full_name: ((formData.get("name") as string) || "").trim(),
+                email: ((formData.get("email") as string) || "").trim(),
+                phone: ((formData.get("phone") as string) || "").trim() || null,
+                subject: ((formData.get("subject") as string) || "").trim() || null,
+                message: ((formData.get("message") as string) || "").trim(),
             };
 
+            const { error: dbError } = await supabase
+                .from("contact_messages")
+                .insert([data]);
 
-            await emailjs.send(
-                "service_c16889r",
-                "template_hw19jt2",
-                {
-                    name: data.name,
-                    email: data.email,
-                    subject: data.subject,
-                    message: data.message,
-                    phone: data.phone,
-                },
-                {
-                    publicKey: "oDegAYe6pyu0ThAU0",
-                }
-            );
+            if (dbError) {
+                throw new Error(dbError.message);
+            }
+
             setAlert({
                 type: "success",
                 message: "Your message has been sent successfully.",
             });
 
-
-            // Reset form after successful email
             form.reset();
-
         } catch (error) {
             setAlert({
                 type: "danger",
