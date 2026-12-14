@@ -234,7 +234,7 @@ export default function ProductsPage({
                                             </span>
 
                                             <Link
-                                                href={`/${locale}/products/item/${prod.id}`}
+                                                href={`/${locale}/products/item/${prod.params}`}
                                                 className="shrink-0 bg-primary hover:bg-accent text-primary-foreground text-[10px] sm:text-xs font-semibold px-3 sm:px-4 py-2 rounded-sm transition-colors uppercase tracking-wider"
                                             >
                                                 {t.details}
