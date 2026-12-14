@@ -205,7 +205,7 @@ export default function ProductsPage({
                                         </span>
 
                                         <Link
-                                            href={`/${locale}/products/item/${prod.id}`}
+                                            href={`/${locale}/products/item/${prod.params}`}
                                             className="block font-serif text-lg sm:text-xl font-bold leading-tight hover:text-primary transition-colors break-words"
                                         >
                                             {productName}
