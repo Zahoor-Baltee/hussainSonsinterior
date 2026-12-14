@@ -5,7 +5,7 @@ import { PRODUCTS } from "@/data/constant";
 const BASE_URL = "https://www.hnscarving.com";
 
 const routes = [
-    "/",
+    "",
     "/products",
     "/products/mirror-frames",
     "/products/wall-clocks",
@@ -20,7 +20,6 @@ const routes = [
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-    // Static pages
     const staticPages = routes.flatMap((route) => {
         const englishUrl = `${BASE_URL}/en${route}`;
         const urduUrl = `${BASE_URL}/ur${route}`;
@@ -42,7 +41,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
         ];
     });
 
-    // Dynamic product detail pages
     const productPages = PRODUCTS.flatMap((product) => {
         const englishUrl = `${BASE_URL}/en/products/item/${product.params}`;
         const urduUrl = `${BASE_URL}/ur/products/item/${product.params}`;
