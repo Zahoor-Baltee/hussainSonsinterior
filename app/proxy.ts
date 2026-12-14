@@ -35,7 +35,7 @@ export async function proxy(request: NextRequest) {
     const { data, error } = await supabase.auth.getClaims();
 
     if (error || !data?.claims) {
-        const loginUrl = new URL("/login", request.url);
+        const loginUrl = new URL("admin/auth/login", request.url);
         return NextResponse.redirect(loginUrl);
     }
 
