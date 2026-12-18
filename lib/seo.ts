@@ -70,3 +70,45 @@ export function serializeJsonLd(data: unknown): string {
         }
     );
 }
+
+export function getProductJsonLd(
+    product: {
+        id: string;
+        params: string;
+        name: string;
+        nameUr: string;
+        category: string;
+        wood: string;
+        woodUr: string;
+        desc: string;
+        descUr: string;
+        image: string;
+    },
+    locale: string
+) {
+    const isUrdu = locale === "ur";
+    const name = isUrdu ? product.nameUr : product.name;
+    const description = isUrdu ? product.descUr : product.desc;
+    const material = (isUrdu ? product.woodUr : product.wood).trim();
+    const url = `${BASE_URL}/${locale}/products/item/${product.params}`;
+    const imageUrl = `${BASE_URL}/portfolio/${product.image}`; // verify folder path
+
+    return {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        name: name.trim(),
+        description,
+        sku: product.id,
+        category: product.category,
+        material,
+        image: [imageUrl],
+        url,
+        brand: {
+            "@type": "Brand",
+            name: "Hussain & Sons",
+        },
+        manufacturer: {
+            "@id": `${BASE_URL}/#business`,
+        },
+    };
+}

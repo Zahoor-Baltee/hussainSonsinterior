@@ -5,6 +5,7 @@ import { Locale } from "@/config/locales";
 import { PRODUCTS } from "@/data/constant";
 import { getContent, isValidLocale } from "@/lib/i18n";
 import { notFound } from "next/navigation";
+import { getProductJsonLd, serializeJsonLd } from "@/lib/seo";
 
 type ProductDetailRouteProps = {
     params: Promise<{
@@ -35,15 +36,15 @@ export async function generateMetadata({
     const isUrdu = locale === "ur";
     const name = isUrdu ? product.nameUr : product.name;
     const description = isUrdu ? product.descUr : product.desc;
-
-    const title = `${name.trim()} | Hussain & Sons`;
+    const brandName = isUrdu ? "حسین اینڈ سنز" : "Hussain & Sons";
+    const title = `${name.trim()} | ${brandName}`;
+    const imageUrl = `${BASE_URL}/images/${product.image}`; // verify folder path
 
     return {
         title: {
             absolute: title,
         },
         description,
-
         alternates: {
             canonical: `${BASE_URL}/${locale}/products/item/${product.params}`,
             languages: {
@@ -51,7 +52,6 @@ export async function generateMetadata({
                 ur: `${BASE_URL}/ur/products/item/${product.params}`,
             },
         },
-
         openGraph: {
             title,
             description,
@@ -59,10 +59,10 @@ export async function generateMetadata({
             siteName: "Hussain & Sons",
             type: "website",
             locale: isUrdu ? "ur_PK" : "en_US",
+            images: [{ url: imageUrl, alt: name.trim() }],
         },
     };
 }
-
 export default async function ProductDetailRoute({
     params,
 }: ProductDetailRouteProps) {
@@ -83,10 +83,18 @@ export default async function ProductDetailRoute({
     const t = getContent(locale);
 
     return (
-        <ProductDetailPage
-            locale={locale}
-            product={product}
-            t={t}
-        />
+        <>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{
+                    __html: serializeJsonLd(getProductJsonLd),
+                }}
+            />
+            <ProductDetailPage
+                locale={locale}
+                product={product}
+                t={t}
+            />
+        </>
     );
 }
