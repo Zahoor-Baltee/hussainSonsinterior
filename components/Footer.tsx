@@ -177,7 +177,7 @@ export default function Footer({ locale }: FooterProps) {
 
                 <div className="mt-12 pt-8 border-t border-footer-border flex flex-col sm:flex-row justify-between items-center text-[11px] text-footer-muted">
                     <span>
-                        © {new Date().getFullYear()} Hussain & Sons CNC Wood Crafting. All
+                        © {new Date().getFullYear()} Hussain & Sons CNC Wood Carving. All
                         rights reserved.
                     </span>
 
