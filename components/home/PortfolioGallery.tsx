@@ -3,7 +3,6 @@ import { FEATURED_WORKS } from '@/data/constant';
 import { getContent } from '@/lib/i18n';
 import { ChevronRight } from 'lucide-react';
 import Link from 'next/link';
-import { CNCWoodGraphic } from './CNCWoodGraphic';
 import Image from 'next/image';
 
 
@@ -48,8 +47,8 @@ const PortfolioGallery = ({ locale }: PortfolioGalleryProps) => {
                                 src={`/portfolio/${item.image}`}
                                 alt={
                                     locale === "ur"
-                                        ? `${item.titleUr} - ${item.locationUr}`
-                                        : `${item.title} - CNC wood carving in ${item.location}`
+                                        ? `${item.titleUr.trim()} - ${item.locationUr.trim()}`
+                                        : `${item.title.trim()} - CNC wood carving in ${item.location.trim()}`
                                 }
                                 fill
                                 sizes="(max-width: 768px) 100vw, 33vw"

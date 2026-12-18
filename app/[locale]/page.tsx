@@ -36,12 +36,12 @@ export async function generateMetadata({
   const isUrdu = locale === "ur";
 
   const title = isUrdu
-    ? "حسین اینڈ سنز | سی این سی ووڈ کارونگ اور لکڑی کا کام"
-    : "CNC Wood Carving & Custom Woodwork | Hussain & Sons";
+    ? "اسلام آباد میں سی این سی ووڈ کارونگ اور لکڑی کا کام | حسین اینڈ سنز"
+    : "CNC Wood Carving & Custom Woodwork in Islamabad | Hussain & Sons";
 
   const description = isUrdu
-    ? "حسین اینڈ سنز میں معیاری سی این سی ووڈ کارونگ، لکڑی کے دروازے، آئینے کے فریم، وال کلاک اور حسب ضرورت لکڑی کے ڈیزائن دریافت کریں۔"
-    : "Explore premium CNC wood carving, wooden doors, mirror frames, wall clocks and decorative panels. Discover custom architectural woodwork by Hussain & Sons.";
+    ? "اسلام آباد میں معیاری سی این سی ووڈ کارونگ، لکڑی کے دروازے، آئینے کے فریم، وال کلاک، سیلنگ ڈیزائن اور حسب ضرورت لکڑی کا کام۔ حسین اینڈ سنز سے رابطہ کریں۔"
+    : "Custom CNC wood carving, wooden doors, mirror frames, wall clocks, ceiling designs & decorative jali panels in Islamabad by Hussain & Sons.";
 
   return {
     title: {

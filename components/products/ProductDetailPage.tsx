@@ -69,8 +69,8 @@ export default async function ProductDetailPage({
                             src={`/portfolio/${product.image}`}
                             alt={
                                 locale === "ur"
-                                    ? `${productName} - ${wood}`
-                                    : `${productName} - ${wood} CNC wood carving`
+                                    ? `${productName.trim()} - ${wood.trim()}`
+                                    : `${productName.trim()} - ${wood.trim()} CNC wood carving`
                             }
                             fill
                             sizes="(max-width: 1024px) 100vw, 58vw"
@@ -138,9 +138,9 @@ export default async function ProductDetailPage({
 
                     {/* Key Features */}
                     <div className="space-y-2">
-                        <h4 className="text-xs font-bold uppercase tracking-wider text-foreground">
+                        <h2 className="text-xs font-bold uppercase tracking-wider text-foreground">
                             {t.engineeringFeatures}
-                        </h4>
+                        </h2>
 
                         <ul className="space-y-1.5">
                             {features?.map((feature: any, index: number) => (

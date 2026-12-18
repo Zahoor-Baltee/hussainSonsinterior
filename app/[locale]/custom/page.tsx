@@ -24,12 +24,12 @@ export async function generateMetadata({
     const isUrdu = locale === "ur";
 
     const title = isUrdu
-        ? "حسب ضرورت CNC ووڈ کارونگ | حسین اینڈ سنز"
-        : "Custom CNC Wood Carving & Woodwork | Hussain & Sons";
+        ? "اسلام آباد میں حسب ضرورت CNC ووڈ کارونگ اور جالی کٹنگ | حسین اینڈ سنز"
+        : "Custom CNC Woodwork, 2D Jali Cutting & 3D Carving in Islamabad | Hussain & Sons";
 
     const description = isUrdu
-        ? "اپنی ضروریات کے مطابق حسب ضرورت لکڑی کے دروازے، پینلز، چھتوں کے ڈیزائن اور آرائشی نقش و نگار تیار کروائیں۔"
-        : "Request custom CNC wood carving, wooden doors, decorative wall panels, ceiling designs and architectural woodwork tailored to your project.";
+        ? "اسلام آباد میں اپنی ڈرائنگ یا ڈیزائن کے مطابق حسب ضرورت لکڑی کے دروازے، 2D جالی کٹنگ، 3D ریلیف کارونگ، پینلز اور چھتوں کے ڈیزائن تیار کروائیں۔"
+        : "Order custom CNC wood carving, 2D jali cutting, 3D relief carving, wooden doors, wall panels, and ceiling designs in Islamabad. Upload your DXF, DWG, AI, or PDF files for a quote.";
 
     const pageUrl = `${BASE_URL}/${locale}/custom`;
 

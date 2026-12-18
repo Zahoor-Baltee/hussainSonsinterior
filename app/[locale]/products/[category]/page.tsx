@@ -34,13 +34,16 @@ export async function generateMetadata({
         ? categoryData.nameUr
         : categoryData.name;
 
+
+
     const title = isUrdu
-        ? `${categoryName} | حسین اینڈ سنز`
-        : `${categoryName} | Hussain & Sons`;
+        ? `اسلام آباد میں ${categoryName} | حسین اینڈ سنز`
+        : `${categoryName} in Islamabad | CNC Wood Carving - Hussain & Sons`;
 
     const description = isUrdu
-        ? `حسین اینڈ سنز کے ${categoryName} کے ڈیزائن دریافت کریں۔ خوبصورت لکڑی کے کام اور حسب ضرورت CNC ووڈ کارونگ کے لیے ہمارے کلیکشن کو دیکھیں۔`
-        : `Explore ${categoryName} by Hussain & Sons. Discover CNC wood carving designs and custom wooden work made to suit your requirements.`;
+        ? `اسلام آباد میں حسین اینڈ سنز کے معیاری ${categoryName} کے ڈیزائن دریافت کریں۔ حسب ضرورت CNC ووڈ کارونگ اور لکڑی کے کام کے لیے رابطہ کریں۔`
+        : `Custom CNC carved ${categoryName.toLowerCase()} in Islamabad by Hussain & Sons. Explore ready-made and made-to-order woodwork designs built to your dimensions.`;
+
 
     const pageUrl = `${BASE_URL}/${locale}/products/${category}`;
 

@@ -2,7 +2,6 @@
 import { CUSTOM_WORKFLOW, PRODUCTS } from "@/data/constant";
 import { Sliders } from "lucide-react";
 import { FormEvent, useState } from "react";
-import emailjs from "@emailjs/browser";
 import { supabase } from "@/lib/supabase";
 import Alert from "../Alert";
 type CustomPageProps = {
@@ -210,11 +209,11 @@ export default function CustomPage({
                             {workflow.num}
                         </span>
 
-                        <h3 className="font-serif text-lg font-bold mb-2 text-foreground">
+                        <h2 className="font-serif text-lg font-bold mb-2 text-foreground">
                             {locale === "ur"
                                 ? workflow.titleUr
                                 : workflow.title}
-                        </h3>
+                        </h2>
 
                         <p className="text-xs leading-relaxed text-muted">
                             {locale === "ur"

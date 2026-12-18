@@ -35,10 +35,11 @@ const ReadyMadeProducts = ({ locale }: ReadyMadeProductsProps) => {
                             <div className="aspect-4/3 relative overflow-hidden bg-surface-secondary">
                                 <Image
                                     src={`/portfolio/${prod.image}`}
+
                                     alt={
                                         locale === "ur"
-                                            ? `${prod.nameUr} - ${prod.woodUr}`
-                                            : `${prod.name.trim()} - ${prod.wood}`
+                                            ? `${prod.nameUr.trim()} - ${prod.woodUr.trim()}`
+                                            : `${prod.name.trim()} - ${prod.wood.trim()}`
                                     }
                                     fill
                                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
@@ -58,7 +59,9 @@ const ReadyMadeProducts = ({ locale }: ReadyMadeProductsProps) => {
                                     </div>
 
                                     <h3 className="font-serif text-lg font-bold mt-1 text-foreground hover:text-primary transition-colors">
-                                        {locale === "ur" ? prod.nameUr : prod.name}
+                                        <Link href={`/${locale}/products/item/${prod.params}`}>
+                                            {locale === "ur" ? prod.nameUr : prod.name}
+                                        </Link>
                                     </h3>
 
                                     <p className="text-xs leading-relaxed mt-2 line-clamp-2 text-muted">
