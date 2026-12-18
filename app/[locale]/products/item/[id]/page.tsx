@@ -38,7 +38,7 @@ export async function generateMetadata({
     const description = isUrdu ? product.descUr : product.desc;
     const brandName = isUrdu ? "حسین اینڈ سنز" : "Hussain & Sons";
     const title = `${name.trim()} | ${brandName}`;
-    const imageUrl = `${BASE_URL}/images/${product.image}`; // verify folder path
+    const imageUrl = `${BASE_URL}/portfolio/${product.image}`;
 
     return {
         title: {
